@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>00023 · P45 后半 多元函数的极值和最值 · 彩色笔记</title>
+<link rel="stylesheet" href="vendor/katex.min.css">
+<style>
+  :root{ --red:#c0392b; --blue:#1f4e9c; --ink:#222; --line:#e2e8f0; --bg:#f6f8fb; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .page{max-width:860px;margin:0 auto;background:#fff;padding:28px 20px 60px}
+  h1{font-size:22px;margin:0 0 4px;color:#1f3864}
+  .sub{font-size:12px;color:#7a869a;margin-bottom:14px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;background:#f1f5fb;border-radius:12px;padding:8px 12px;margin-bottom:18px}
+  h2{font-size:18px;color:#1f3864;border-left:5px solid #2f6fdb;padding-left:10px;margin:28px 0 10px}
+  h3{font-size:15px;color:#1f3864;margin:14px 0 4px}
+  p{margin:6px 0}
+  ul{margin:6px 0;padding-left:22px}
+  li{margin:4px 0}
+  .red{color:var(--red);font-weight:700}
+  .blue{color:var(--blue);font-weight:600}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:#eef3fb;color:#1f3864}
+  .box{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:#fbfdff}
+  .must{border-left:5px solid var(--red);background:#fff7f5}
+  .tip{font-size:13px;color:#555;background:#f1f5fb;border-radius:10px;padding:8px 12px;margin:10px 0}
+  details{margin:8px 0}
+  summary{cursor:pointer;color:#2f6fdb}
+  .ans{background:#f1faf3;border-radius:8px;padding:6px 10px;margin-top:6px}
+  .foot{margin-top:30px;font-size:12px;color:#8a94a6}
+  .q{font-weight:600;margin-top:14px}
+  .katex-display{margin:10px 0;overflow-x:auto;overflow-y:hidden}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>00023 高等数学（工本） · P45 后半</h1>
+  <div class="sub">一、多元函数的极值和最值（驻点 · 判别式 · 拉格朗日乘数法）｜ 2026-12-23 整理</div>
+
+  <div class="legend">
+    <span><b class="red">红色</b> = 必背考点</span>
+    <span><b class="blue">蓝色</b> = 术语 / 定义 / 公式</span>
+    <span><b>黑色</b> = 正文叙述 / 例子</span>
+  </div>
+
+  <h2>定理 1 · 极值的必要条件</h2>
+  <p>设 $z=f(x,y)$ 在点 $P_0(x_0,y_0)$ 的两个偏导数都存在，且在该点取得极值，则</p>
+  $$f_x(x_0,y_0)=0,\qquad f_y(x_0,y_0)=0$$
+  <p><span class="blue">驻点</span>：使 $f_x=0,\;f_y=0$ 同时成立的点。<span class="red">驻点不一定是极值点</span>（必要条件，不是充分条件）。</p>
+
+  <h2>定理 2 · 极值的充分条件（判别式）</h2>
+  <p>设 $z=f(x,y)$ 在驻点 $(x_0,y_0)$ 的某邻域内有二阶连续偏导数，令</p>
+  $$A=f_{xx}(x_0,y_0),\quad B=f_{xy}(x_0,y_0),\quad C=f_{yy}(x_0,y_0),\quad \Delta=B^2-AC$$
+  <div class="box must">
+    <table>
+      <tr><th>判别式</th><th>结论</th></tr>
+      <tr><td>$\Delta&lt;0$</td><td><span class="red">是极值点</span>：$A&lt;0$ → 极大值；$A&gt;0$ → 极小值</td></tr>
+      <tr><td>$\Delta&gt;0$</td><td>不是极值点</td></tr>
+      <tr><td>$\Delta=0$</td><td>不能确定，需用其它方法判别</td></tr>
+    </table>
+  </div>
+  <p class="tip">注意教材的 $\Delta=B^2-AC$ 与常见写法 $D=AC-B^2$ 符号相反，结论也相反——<b>按这本教材的写法记</b>。</p>
+
+  <h2>求二元函数极值的步骤</h2>
+  <ol>
+    <li>解方程组 $\begin{cases}f_x(x,y)=0\\ f_y(x,y)=0\end{cases}$，求出全部<span class="blue">驻点</span>；</li>
+    <li>对每个驻点 $(x_0,y_0)$，算 $A=f_{xx}$，$B=f_{xy}$，$C=f_{yy}$，$\Delta=B^2-AC$；</li>
+    <li>依定理 2 判断：有极值／无极值／不能确定。</li>
+  </ol>
+
+  <h2>例 1 · 求极值</h2>
+  <p>求 $f(x,y)=x^2+y^2-2x-4y$ 的极值。</p>
+  <p><b>解</b>　$f_x=2x-2=0\Rightarrow x=1$；$f_y=2y-4=0\Rightarrow y=2$ → 驻点 $(1,2)$</p>
+  <p>$f_{xx}=2,\;f_{xy}=0,\;f_{yy}=2$ → $A=2,\;B=0,\;C=2$</p>
+  <p>$\Delta=B^2-AC=0-4=-4&lt;0$，且 $A=2&gt;0$ → <span class="red">极小值</span></p>
+  $$f(1,2)=1+4-2-8=-5$$
+
+  <h2>定理 3 · 拉格朗日乘数法（条件极值）</h2>
+  <p>设 $f(x,y)$ 和 $\varphi(x,y)$ 在所考虑区域内有连续偏导数，且 $\varphi_x,\varphi_y$ 不同时为零。令</p>
+  $$L(x,y)=f(x,y)+\lambda\,\varphi(x,y)$$
+  <p>其中 $\lambda$ 称为<span class="blue">拉格朗日乘数</span>，$L$ 称为拉格朗日函数。建立方程组：</p>
+  $$\begin{cases}\dfrac{\partial L}{\partial x}=f_x+\lambda\,\varphi_x=0\\[4pt]\dfrac{\partial L}{\partial y}=f_y+\lambda\,\varphi_y=0\\[4pt]\varphi(x,y)=0\end{cases}$$
+
+  <h3>拉格朗日乘数法的步骤</h3>
+  <ol>
+    <li>根据目标函数 $f$ 和约束条件 $\varphi(x,y)=0$ 写出拉格朗日函数 $L=f+\lambda\varphi$；</li>
+    <li>建立方程组（两个偏导＝0，加上约束 $\varphi=0$）；</li>
+    <li>求出方程组的全部解 $(x_0,y_0)$ → 这是条件极值的<span class="blue">可疑极值点</span>；</li>
+    <li>判断这些点是否为条件极值的极值点（实际问题常根据意义确定）。</li>
+  </ol>
+
+  <h2>例 2 · 拉格朗日乘数法</h2>
+  <p>求 $z=x^2+y^2$ 在约束 $x+y=1$ 下的极小值。</p>
+  <p><b>解</b>　令 $\varphi(x,y)=x+y-1=0$</p>
+  $$L=x^2+y^2+\lambda(x+y-1)$$
+  <p>$\begin{cases}L_x=2x+\lambda=0\\L_y=2y+\lambda=0\\x+y-1=0\end{cases}$ → $x=y$，$x+y=1$ → $x=y=\frac12$，$\lambda=-1$</p>
+  <p>$(x_0,y_0)=(\frac12,\frac12)$ 为可疑点 → <span class="red">极小值 $z=\frac14+\frac14=\frac12$</span></p>
+
+  <h2>最值（闭区域上）</h2>
+  <ul>
+    <li>求 $f$ 在闭区域 $D$ 上的最值：比较 <b>内部驻点</b> 的函数值 ＋ <b>边界上的最值</b>（边界可用拉格朗日乘数法或代入化为一元）。</li>
+    <li>实际问题：若驻点唯一且按实际意义有最小值（最大值），则该驻点就是所求。</li>
+  </ul>
+
+  <h2>练习 3 题</h2>
+  <p class="q">1. 求 $f(x,y)=x^2+y^2-4x+2y$ 的极值。</p>
+  <details><summary>看答案</summary><div class="ans">
+    $f_x=2x-4=0\Rightarrow x=2$；$f_y=2y+2=0\Rightarrow y=-1$ → 驻点 $(2,-1)$<br>
+    $A=f_{xx}=2$，$B=0$，$C=2$，$\Delta=0-4=-4&lt;0$，$A&gt;0$ → 极小值 $f(2,-1)=4+1-8-2=\mathbf{-5}$
+  </div></details>
+
+  <p class="q">2. 求 $f(x,y)=x^3+y^3-3xy$ 的极值。</p>
+  <details><summary>看答案</summary><div class="ans">
+    $f_x=3x^2-3y=0\Rightarrow y=x^2$；$f_y=3y^2-3x=0\Rightarrow x=y^2$ → 驻点 $(0,0)$、$(1,1)$<br>
+    $f_{xx}=6x$，$f_{xy}=-3$，$f_{yy}=6y$<br>
+    $(0,0)$：$A=0,B=-3,C=0$，$\Delta=9-0=9&gt;0$ → 不是极值点<br>
+    $(1,1)$：$A=6,B=-3,C=6$，$\Delta=9-36=-27&lt;0$，$A&gt;0$ → 极小值 $f(1,1)=1+1-3=\mathbf{-1}$
+  </div></details>
+
+  <p class="q">3. 求 $z=xy$ 在约束 $x+y=2$ 下的最大值。</p>
+  <details><summary>看答案</summary><div class="ans">
+    $L=xy+\lambda(x+y-2)$；$L_x=y+\lambda=0$，$L_y=x+\lambda=0$ → $x=y$；$x+y=2$ → $x=y=1$<br>
+    $z=1\times1=\mathbf{1}$（最大值）
+  </div></details>
+
+  <div class="foot">对应 00023 P45 后半：一、多元函数的极值和最值（定理 1 必要条件、定理 2 充分条件、求极值步骤、定理 3 拉格朗日乘数法）。<br>配套：00023_P45_复合函数与隐函数的偏导数.html（前半）</div>
+</div>
+
+<script src="vendor/katex.min.js"></script>
+<script src="vendor/contrib/auto-render.min.js"></script>
+<script>
+  (function(){
+    function run(){
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [{left: '$$', right: '$$', display: true},{left: '$', right: '$', display: false}],
+          throwOnError: false
+        });
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  })();
+</script>
+</body>
+</html>

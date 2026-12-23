@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>复习卡 · 2026-12-23（36–65）· 笔记形式</title>
+<link rel="stylesheet" href="vendor/katex.min.css">
+<style>
+  :root{ --red:#c0392b; --blue:#1f4e9c; --ink:#222; --line:#e2e8f0; --bg:#f6f8fb; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .page{max-width:860px;margin:0 auto;background:#fff;padding:28px 20px 60px}
+  h1{font-size:22px;margin:0 0 4px;color:#1f3864}
+  .sub{font-size:12px;color:#7a869a;margin-bottom:14px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;background:#f1f5fb;border-radius:12px;padding:8px 12px;margin-bottom:18px}
+  h2{font-size:18px;color:#1f3864;border-left:5px solid #2f6fdb;padding-left:10px;margin:28px 0 10px}
+  h3{font-size:15px;color:#1f3864;margin:14px 0 4px}
+  p{margin:6px 0}
+  ul{margin:6px 0;padding-left:22px}
+  li{margin:6px 0}
+  .red{color:var(--red);font-weight:700}
+  .blue{color:var(--blue);font-weight:600}
+  .no{display:inline-block;min-width:26px;font-size:12px;color:#8a94a6;font-weight:600}
+  .box{border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:10px 0;background:#fbfdff}
+  .tip{font-size:13px;color:#555;background:#f1f5fb;border-radius:10px;padding:8px 12px;margin:10px 0}
+  .katex-display{margin:10px 0;overflow-x:auto;overflow-y:hidden}
+  .foot{margin-top:30px;font-size:12px;color:#8a94a6}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>复习卡 · 2026-12-23</h1>
+  <div class="sub">到期 30 张（36–65）｜按笔记形式整理｜2026-12-23</div>
+
+  <div class="legend">
+    <span><b class="red">红色</b> = 必背</span>
+    <span><b class="blue">蓝色</b> = 术语 / 公式</span>
+    <span><b>黑色</b> = 叙述</span>
+  </div>
+
+  <h2>一、行列式</h2>
+  <ul>
+    <li><span class="no">36</span><span class="red">代数余子式</span>：$A_{ij}=(-1)^{i+j}M_{ij}$。<br>例：$M_{12}=-2$ 时 $A_{12}=-(-2)=+2$。</li>
+    <li><span class="no">37</span><span class="red">三阶行列式对角线法则</span>：主方向 3 项正、副方向 3 项负，<span class="red">共 6 项</span>。</li>
+  </ul>
+
+  <h2>二、空间解析几何</h2>
+  <ul>
+    <li><span class="no">38</span>直线与平面：$\vec s\cdot\vec n=0\Rightarrow$ <span class="blue">平行</span>（或直线在平面内）；$\vec s\parallel\vec n\Rightarrow$ <span class="blue">垂直</span>。</li>
+    <li><span class="no">39</span>二次曲面：$z$ 一次 → <span class="blue">抛物面</span> $z=x^2+y^2$；$z$ 二次 → <span class="blue">圆锥面</span> $z^2=x^2+y^2$。</li>
+  </ul>
+
+  <h2>三、导数应用与积分</h2>
+  <ul>
+    <li><span class="no">40</span><span class="red">求极值</span>：$f'(x)=0$ 求驻点 → 判符号（左正右负极大、左负右正极小）→ 闭区间要比端点。</li>
+    <li><span class="no">41</span>$\displaystyle\int(2x+1)^5dx=\frac{(2x+1)^6}{12}+C$　（换元后要除系数）。</li>
+  </ul>
+
+  <h2>四、多元函数微分</h2>
+  <ul>
+    <li><span class="no">42</span><span class="red">多元极限</span>与路径无关才存在；沿 $y=kx$ 得不同值 → <span class="red">不存在</span>；不能直接用洛必达。</li>
+    <li><span class="no">43</span>$(e^{xy})_x=ye^{xy}$　（偏导时把 $y$ 当常数，但指数 $xy$ 对 $x$ 的导数是 $y$）。</li>
+    <li><span class="no">44</span><span class="red">全微分</span>：$dz=\dfrac{\partial z}{\partial x}dx+\dfrac{\partial z}{\partial y}dy$。</li>
+    <li><span class="no">63</span><span class="red">链式法则（定理 2）</span>：$\dfrac{\partial z}{\partial x}=\dfrac{\partial z}{\partial u}\dfrac{\partial u}{\partial x}+\dfrac{\partial z}{\partial v}\dfrac{\partial v}{\partial x}$；
+      偏导个数＝复合后自变量个数，项数＝中间变量个数。</li>
+    <li><span class="no">64</span><span class="red">隐函数</span>：$\dfrac{dy}{dx}=-\dfrac{F_x}{F_y}$；$\dfrac{\partial z}{\partial x}=-\dfrac{F_x}{F_z}$，$\dfrac{\partial z}{\partial y}=-\dfrac{F_y}{F_z}$。</li>
+    <li><span class="no">65</span><span class="red">全导数（定理 1）</span>：$\dfrac{dz}{dx}=\dfrac{\partial z}{\partial u}\dfrac{du}{dx}+\dfrac{\partial z}{\partial v}\dfrac{dv}{dx}$；外层一元时 $\partial$ 改 $d$。</li>
+  </ul>
+
+  <h2>五、计算机系统原理 · 指令与栈帧</h2>
+  <ul>
+    <li><span class="no">45</span><span class="red">栈帧顺序</span>：<code>call → push ebp → mov ebp,esp → sub esp,N → … → leave → ret</code>。</li>
+    <li><span class="no">46</span><code>call</code> 压<span class="red">返回地址</span>（下一条指令的地址）；返回值在 <span class="red">eax</span>。</li>
+    <li><span class="no">47</span><span class="blue">x86 = CISC</span>；ARM / RISC-V = RISC（指令定长、数量少）。</li>
+    <li><span class="no">55</span>指令 = <span class="blue">操作码 + 地址码</span>；执行 6 步：取指(PC) → 译码 → 取操作数 → 执行 → 回写 → 改 PC。</li>
+  </ul>
+
+  <h2>六、数据表示</h2>
+  <ul>
+    <li><span class="no">48</span>8 位补码范围 <span class="red">−128 ~ 127</span>；<code>1000 0000</code> = <span class="red">−128</span>。</li>
+    <li><span class="no">49</span>IEEE 754 单精度 1+8+23，bias 127；−18 → <span class="red">0xC1900000</span>。</li>
+    <li><span class="no">56</span><span class="blue">变形补码</span>（双符号位）：00 正、11 负；<span class="red">01 / 10 = 溢出</span>。</li>
+    <li><span class="no">57</span><span class="blue">移码</span>：加偏置 bias，用于浮点数的阶码，便于比较大小。</li>
+    <li><span class="no">58</span>IEEE 754 特殊值：阶全 0 尾 0 = ±0；阶全 0 尾≠0 = 非规格化；阶全 1 尾 0 = ±∞；阶全 1 尾≠0 = NaN。</li>
+    <li><span class="no">59</span>规格化数 $1.xxxx\times2^{E-\text{bias}}$，<span class="red">最高位的 1 隐含不存</span>（1+23 位尾数）。</li>
+    <li><span class="no">60</span>汉字：区位码 → 国标码（区、位各 +32）→ 内码（两字节最高位置 1）；「大」→ 国标 3473H → 内码 <span class="red">B4F3H</span>。</li>
+    <li><span class="no">61</span><span class="blue">大端</span>：MSB 在低地址（MIPS/IBM）；<span class="blue">小端</span>：LSB 在低地址（<span class="red">x86</span>）。</li>
+    <li><span class="no">62</span>1KB = 2<sup>10</sup>B，1MB = 2<sup>20</sup>B；带宽 1kbps = 1000bps；<span class="red">b = bit，B = Byte</span>；字 ≠ 字长（字长 = 数据通路宽度）。</li>
+  </ul>
+
+  <h2>七、链接与体系结构</h2>
+  <ul>
+    <li><span class="no">50</span>链接四步：预处理 → 编译 → 汇编 → 链接；<code>.o</code> 是<span class="blue">可重定位目标文件</span>（二进制）。</li>
+    <li><span class="no">51</span><span class="red">链接本质</span> = 合并相同的节 + 把符号引用处的占位地址填成定义处地址。</li>
+    <li><span class="no">52</span>静态链接：链接时复制进可执行文件；动态链接：加载/运行时才链接，可共享库。</li>
+    <li><span class="no">53</span><code>.text</code> 代码｜<code>.data</code> 已初始化｜<code>.bss</code> 未初始化｜<code>.symtab</code> 符号表。</li>
+    <li><span class="no">54</span><span class="blue">ISA（指令集体系结构）</span>是软件与硬件的接口、对硬件的抽象；同一 ISA 可有不同微结构。</li>
+  </ul>
+
+  <div class="foot">复习卡 36–65 · 对应 2026-12-23 到期。彩色的“复习卡”文件与笔记同目录，KaTeX 在 vendor/ 下。</div>
+</div>
+
+<script src="vendor/katex.min.js"></script>
+<script src="vendor/contrib/auto-render.min.js"></script>
+<script>
+  (function(){
+    function run(){
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [{left: '$$', right: '$$', display: true},{left: '$', right: '$', display: false}],
+          throwOnError: false
+        });
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  })();
+</script>
+</body>
+</html>

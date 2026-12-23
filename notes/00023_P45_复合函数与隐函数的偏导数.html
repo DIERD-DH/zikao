@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>00023 · P45 复合函数与隐函数的偏导数 · 彩色笔记</title>
+<link rel="stylesheet" href="vendor/katex.min.css">
+<style>
+  :root{ --red:#c0392b; --blue:#1f4e9c; --ink:#222; --line:#e2e8f0; --bg:#f6f8fb; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .page{max-width:860px;margin:0 auto;background:#fff;padding:28px 20px 60px}
+  h1{font-size:22px;margin:0 0 4px;color:#1f3864}
+  .sub{font-size:12px;color:#7a869a;margin-bottom:14px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;background:#f1f5fb;border-radius:12px;padding:8px 12px;margin-bottom:18px}
+  .legend b{font-weight:700}
+  h2{font-size:18px;color:#1f3864;border-left:5px solid #2f6fdb;padding-left:10px;margin:30px 0 10px}
+  h3{font-size:15px;color:#1f3864;margin:14px 0 4px}
+  p{margin:6px 0}
+  ul{margin:6px 0;padding-left:22px}
+  li{margin:4px 0}
+  .red{color:var(--red);font-weight:700}
+  .blue{color:var(--blue);font-weight:600}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:#eef3fb;color:#1f3864}
+  .box{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:#fbfdff}
+  .must{border-left:5px solid var(--red);background:#fff7f5}
+  .tip{font-size:13px;color:#555;background:#f1f5fb;border-radius:10px;padding:8px 12px;margin:10px 0}
+  details{margin:8px 0}
+  summary{cursor:pointer;color:#2f6fdb}
+  .ans{background:#f1faf3;border-radius:8px;padding:6px 10px;margin-top:6px}
+  .foot{margin-top:30px;font-size:12px;color:#8a94a6}
+  .q{font-weight:600;margin-top:14px}
+  .katex-display{margin:10px 0;overflow-x:auto;overflow-y:hidden}
+  .frac{display:inline-block;text-align:center;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>00023 高等数学（工本） · P45</h1>
+  <div class="sub">复合函数与隐函数的偏导数 ｜ 2026-12-22 整理（一、复合函数的偏导数；二、隐函数的偏导数）</div>
+
+  <div class="legend">
+    <span><b class="red">红色</b> = 必背考点</span>
+    <span><b class="blue">蓝色</b> = 术语 / 定义 / 公式</span>
+    <span><b>黑色</b> = 正文叙述 / 例子</span>
+  </div>
+
+  <h2>一、复合函数的偏导数</h2>
+
+  <h3>定理 1 · 中间变量是一元函数</h3>
+  <p>如果 $u=\varphi(x)$、$v=\psi(x)$ 在点 $x$ 处可导，函数 $z=f(u,v)$ 在对应点 $(u,v)$ 处可微，则复合函数 $z=f[\varphi(x),\psi(x)]$ 在点 $x$ 处可导，且</p>
+  $$\frac{dz}{dx}=\frac{\partial z}{\partial u}\cdot\frac{du}{dx}+\frac{\partial z}{\partial v}\cdot\frac{dv}{dx}$$
+  <p class="tip">左边是<b>全导数</b> $\dfrac{dz}{dx}$，右边是<b>偏导 × 导数</b>。</p>
+
+  <h3>定理 2 · 中间变量是二元函数</h3>
+  <p>如果 $u=\varphi(x,y)$、$v=\psi(x,y)$ 都可微，$z=f(u,v)$ 在对应点 $(u,v)$ 处可微，则复合函数 $z=f[\varphi(x,y),\psi(x,y)]$ 在点 $(x,y)$ 处的两个偏导数都存在，且</p>
+  $$\frac{\partial z}{\partial x}=\frac{\partial z}{\partial u}\cdot\frac{\partial u}{\partial x}+\frac{\partial z}{\partial v}\cdot\frac{\partial v}{\partial x}$$
+  $$\frac{\partial z}{\partial y}=\frac{\partial z}{\partial u}\cdot\frac{\partial u}{\partial y}+\frac{\partial z}{\partial v}\cdot\frac{\partial v}{\partial y}$$
+
+  <h3>定理 3 · 外层是一元函数</h3>
+  <p>如果 $u=\varphi(x,y)$ 在点 $(x,y)$ 处可微，$z=f(u)$ 在对应点 $u$ 处可微，则复合函数 $z=f[\varphi(x,y)]$ 在点 $(x,y)$ 处的两个偏导数都存在，且</p>
+  $$\frac{\partial z}{\partial x}=\frac{dz}{du}\cdot\frac{\partial u}{\partial x}\qquad\frac{\partial z}{\partial y}=\frac{dz}{du}\cdot\frac{\partial u}{\partial y}$$
+
+  <h3>链式法则 · 总结</h3>
+  <div class="box must">
+    <ul>
+      <li><span class="red">所求偏导的个数 = 复合后自变量的个数</span></li>
+      <li><span class="red">每一项 = 对中间变量的偏导 × 中间变量对该自变量的偏导</span></li>
+      <li><span class="red">项数 = 中间变量的个数</span></li>
+      <li><span class="red">遇到一元函数，偏导符号 $\partial$ 要改成导数符号 $d$</span></li>
+    </ul>
+  </div>
+
+  <h3>例 · 昨天的错题</h3>
+  <p>$z=e^{xy}$ 看成 $z=e^{u}$，$u=xy$（定理 3）：</p>
+  $$\frac{\partial z}{\partial x}=\frac{dz}{du}\cdot\frac{\partial u}{\partial x}=e^{u}\cdot y=ye^{xy}$$
+  <p class="tip">昨天漏掉的 $y$，就是链式法则里的 $\dfrac{\partial u}{\partial x}$。</p>
+
+  <h2>二、隐函数的偏导数</h2>
+
+  <h3>什么是隐函数</h3>
+  <p>由方程 $F(x,y)=0$ 确定的函数 $y=y(x)$，或由方程 $F(x,y,z)=0$ 确定的 $z=z(x,y)$，它们没有把 $y$ 或 $z$ 单独解出来，称为<span class="blue">隐函数</span>。</p>
+  <ul>
+    <li>一元隐函数：$F(x,y)=0\;\Rightarrow\;y=y(x)$</li>
+    <li>二元隐函数：$F(x,y,z)=0\;\Rightarrow\;z=z(x,y)$</li>
+  </ul>
+
+  <h3>公式（必背）</h3>
+  <div class="box must">
+    <p style="margin-bottom:2px">① 一个方程确定一元隐函数 $y(x)$</p>
+    $$\frac{dy}{dx}=-\frac{F_x}{F_y}\qquad(F_y\ne0)$$
+    <p style="margin-bottom:2px">② 一个方程确定二元隐函数 $z(x,y)$</p>
+    $$\frac{\partial z}{\partial x}=-\frac{F_x}{F_z}\qquad\frac{\partial z}{\partial y}=-\frac{F_y}{F_z}\qquad(F_z\ne0)$$
+  </div>
+  <p class="tip"><b>记法</b>：分子是 $F$ 对“被求的变量”的偏导，分母是 $F$ 对“隐函数本身”的偏导，前面带负号。</p>
+
+  <h3>怎么来的（两边求导法）</h3>
+  <p>以 $F(x,y,z)=0$ 为例，把 $z$ 看作 $x,y$ 的函数，两边对 $x$ 求偏导：</p>
+  $$F_x+F_z\cdot\frac{\partial z}{\partial x}=0\;\Longrightarrow\;\frac{\partial z}{\partial x}=-\frac{F_x}{F_z}$$
+  <p>对 $y$ 求偏导同理：$F_y+F_z\cdot\dfrac{\partial z}{\partial y}=0\;\Longrightarrow\;\dfrac{\partial z}{\partial y}=-\dfrac{F_y}{F_z}$</p>
+
+  <h3>例 1（一元隐函数）</h3>
+  <p>$x^2+y^2=1$，求 $\dfrac{dy}{dx}$。</p>
+  <p>令 $F(x,y)=x^2+y^2-1$ → $F_x=2x$，$F_y=2y$</p>
+  $$\frac{dy}{dx}=-\frac{2x}{2y}=-\frac{x}{y}$$
+
+  <h3>例 2（二元隐函数）</h3>
+  <p>$x^2+y^2+z^2-4z=0$，求 $\dfrac{\partial z}{\partial x}$、$\dfrac{\partial z}{\partial y}$。</p>
+  <p>$F_x=2x$，$F_y=2y$，$F_z=2z-4$</p>
+  $$\frac{\partial z}{\partial x}=-\frac{2x}{2z-4}=-\frac{x}{z-2}\qquad\frac{\partial z}{\partial y}=-\frac{2y}{2z-4}=-\frac{y}{z-2}$$
+
+  <h3>例 3（带 e 的）</h3>
+  <p>$e^z-xyz=0$，求 $\dfrac{\partial z}{\partial x}$。</p>
+  <p>$F_x=-yz$，$F_z=e^z-xy$</p>
+  $$\frac{\partial z}{\partial x}=-\frac{F_x}{F_z}=\frac{yz}{e^z-xy}$$
+
+  <h3>注意</h3>
+  <ul>
+    <li>公式成立的条件：<span class="red">分母的偏导 $\ne0$</span>（$F_y\ne0$ 或 $F_z\ne0$）。</li>
+    <li>求导时把 <b>$z$ 当 $x,y$ 的函数</b>——出现 $z$ 就要对它求导（链式法则）。</li>
+    <li>偏导数的记号：<span class="red">$\partial$</span>（不是 d）。</li>
+  </ul>
+
+  <h2>练习（6 题）</h2>
+
+  <h3>复合函数</h3>
+  <p class="q">1. $z=u^2v$，$u=x+y$，$v=x-y$，求 $\dfrac{\partial z}{\partial x}$、$\dfrac{\partial z}{\partial y}$。</p>
+  <details><summary>看答案</summary><div class="ans">
+    $\dfrac{\partial z}{\partial x}=2uv\cdot1+u^2\cdot1=(x+y)[2(x-y)+(x+y)]=(x+y)(3x-y)$<br>
+    $\dfrac{\partial z}{\partial y}=2uv\cdot1+u^2\cdot(-1)=(x+y)[2(x-y)-(x+y)]=(x+y)(x-3y)$
+  </div></details>
+
+  <p class="q">2. $z=e^{u}$，$u=x^2+y^2$，求 $\dfrac{\partial z}{\partial x}$、$\dfrac{\partial z}{\partial y}$。</p>
+  <details><summary>看答案</summary><div class="ans">
+    $\dfrac{\partial z}{\partial x}=e^u\cdot2x=2x\,e^{x^2+y^2}$；　$\dfrac{\partial z}{\partial y}=e^u\cdot2y=2y\,e^{x^2+y^2}$
+  </div></details>
+
+  <p class="q">3. $z=u^2+v^2$，$u=\sin x$，$v=\cos x$，求 $\dfrac{dz}{dx}$。</p>
+  <details><summary>看答案</summary><div class="ans">
+    $\dfrac{dz}{dx}=2u\,u'+2v\,v'=2\sin x\cos x+2\cos x(-\sin x)=0$<br>（验证：$z=\sin^2x+\cos^2x=1$，导数自然是 0）
+  </div></details>
+
+  <h3>隐函数</h3>
+  <p class="q">4. $x^2+y^2-2x=0$，求 $\dfrac{dy}{dx}$。</p>
+  <details><summary>看答案</summary><div class="ans">
+    $F=x^2+y^2-2x$，$F_x=2x-2$，$F_y=2y$ → $\dfrac{dy}{dx}=-\dfrac{2x-2}{2y}=\dfrac{1-x}{y}$
+  </div></details>
+
+  <p class="q">5. $x^2+y^2+z^2=9$，求 $\dfrac{\partial z}{\partial x}$、$\dfrac{\partial z}{\partial y}$。</p>
+  <details><summary>看答案</summary><div class="ans">
+    $F_x=2x$，$F_y=2y$，$F_z=2z$ → $\dfrac{\partial z}{\partial x}=-\dfrac{x}{z}$，$\dfrac{\partial z}{\partial y}=-\dfrac{y}{z}$
+  </div></details>
+
+  <p class="q">6. $e^z-x-y-z=0$，求 $\dfrac{\partial z}{\partial x}$。</p>
+  <details><summary>看答案</summary><div class="ans">
+    $F_x=-1$，$F_z=e^z-1$ → $\dfrac{\partial z}{\partial x}=-\dfrac{-1}{e^z-1}=\dfrac{1}{e^z-1}$
+  </div></details>
+
+  <div class="foot">对应 00023 P45（一、复合函数的偏导数；二、隐函数的偏导数）。同文件已合并旧的两份笔记。</div>
+</div>
+
+<script src="vendor/katex.min.js"></script>
+<script src="vendor/contrib/auto-render.min.js"></script>
+<script>
+  (function(){
+    function run(){
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [{left: '$$', right: '$$', display: true},{left: '$', right: '$', display: false}],
+          throwOnError: false
+        });
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  })();
+</script>
+</body>
+</html>
